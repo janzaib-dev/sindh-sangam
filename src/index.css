@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 40 20% 97%;
+    --foreground: 0 65% 25%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 65% 25%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 65% 25%;
+
+    --primary: 0 65% 45%;
+    --primary-foreground: 40 100% 98%;
+    
+    --primary-glow: 0 70% 60%;
+
+    --secondary: 35 85% 60%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 40 25% 92%;
+    --muted-foreground: 0 10% 40%;
+
+    --accent: 175 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 0 65% 45%;
+
+    --radius: 0.75rem;
+
+    /* Sindhi Cultural Colors */
+    --sindhi-red: 0 65% 45%;
+    --sindhi-orange: 35 85% 60%;
+    --sindhi-gold: 45 90% 55%;
+    --sindhi-teal: 175 60% 45%;
+    --sindhi-green: 145 50% 40%;
+    --warm-cream: 40 35% 95%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 65% 45%) 0%, hsl(35 85% 60%) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(40 35% 95%) 0%, hsl(40 25% 92%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(175 60% 45%) 0%, hsl(145 50% 40%) 100%);
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(0 65% 45% / 0.25);
+    --shadow-card: 0 4px 20px -4px hsl(0 10% 20% / 0.15);
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 0 15% 10%;
+    --foreground: 40 100% 98%;
+
+    --card: 0 20% 15%;
+    --card-foreground: 40 100% 98%;
+
+    --popover: 0 20% 15%;
+    --popover-foreground: 40 100% 98%;
+
+    --primary: 0 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-glow: 0 75% 65%;
+
+    --secondary: 35 80% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 10% 20%;
+    --muted-foreground: 40 15% 70%;
+
+    --accent: 175 55% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 0 10% 25%;
+    --input: 0 10% 25%;
+    --ring: 0 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .pattern-overlay {
+    position: relative;
+  }
+  
+  .pattern-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 10px, hsl(0 65% 45% / 0.03) 10px, hsl(0 65% 45% / 0.03) 20px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, hsl(35 85% 60% / 0.03) 10px, hsl(35 85% 60% / 0.03) 20px);
+    pointer-events: none;
+  }
+  
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .story-link {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .story-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+  }
+  
+  .story-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .hover-scale {
+    transition: transform 0.3s ease;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+}
