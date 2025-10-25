@@ -90,13 +90,11 @@ const Contact = () => {
               <div>
                 <h3 className="font-semibold text-foreground mb-4">Follow Us</h3>
                 <div className="flex gap-4">
-                  <a href="#" className="w-12 h-12 bg-gradient-hero rounded-lg flex items-center justify-center hover:opacity-90 transition-all duration-300 hover:scale-110">
+                  <a href="https://www.facebook.com/share/17pmzyKNB9/" target="_blank" className="w-12 h-12 bg-gradient-hero rounded-lg flex items-center justify-center hover:opacity-90 transition-all duration-300 hover:scale-110">
                     <Facebook className="h-6 w-6 text-white" />
                   </a>
-                  <a href="#" className="w-12 h-12 bg-gradient-hero rounded-lg flex items-center justify-center hover:opacity-90 transition-all duration-300 hover:scale-110">
-                    <Twitter className="h-6 w-6 text-white" />
-                  </a>
-                  <a href="#" className="w-12 h-12 bg-gradient-hero rounded-lg flex items-center justify-center hover:opacity-90 transition-all duration-300 hover:scale-110">
+                
+                  <a href="https://www.instagram.com/empoweringwomensofthatta?igsh=ZXlodGlpcDU5bnhr" target="_blank" className="w-12 h-12 bg-gradient-hero rounded-lg flex items-center justify-center hover:opacity-90 transition-all duration-300 hover:scale-110">
                     <Instagram className="h-6 w-6 text-white" />
                   </a>
                 </div>
